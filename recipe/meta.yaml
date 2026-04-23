@@ -6,22 +6,22 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/dash_editor_components-{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/dash_editor_components-{{ version }}.tar.gz
   sha256: 06ddf8efcf9da36dd237cad7caef40cc3296a300412849d3f2c373200cef6d65
 
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
-  number: 0
+  number: 1
 
 requirements:
   host:
-    - python >=3.7,<3.11
+    - python {{ python_min }}
     - pip
     - setuptools
     - nodejs
   run:
-    - python >=3.7,<3.11
+    - python >={{ python_min }},<3.11
     - dash >=1.0.2
     - pyyaml
     - dash-core-components
@@ -35,6 +35,7 @@ test:
     - pip check
   requires:
     - pip
+    - python {{ python_min }}
 
 about:
   home: https://pypi.org/project/dash-editor-components/
